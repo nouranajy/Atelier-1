@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TP 1 : Inscription Universitaire - Wizard Form</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Chargement moderne non-bloquant avec defer -->
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <div class="wizard-container">
+    <!-- En-tête -->
+    <header class="wizard-header">
+      <h1>Inscription Universitaire</h1>
+      <p>Portail Licence Web & Mobile · Université Ibn Tofail</p>
+    </header>
+
+    <!-- Barre de progression -->
+    <div class="progress-bar-container">
+      <div class="progress-bar-fill" id="progress-bar"></div>
+    </div>
+
+    <!-- Indicateurs d'étapes -->
+    <nav class="steps-nav">
+      <div class="step-indicator active" data-step="1">
+        <span class="step-circle">1</span>
+        <span>Identité</span>
+      </div>
+      <div class="step-indicator" data-step="2">
+        <span class="step-circle">2</span>
+        <span>Profil</span>
+      </div>
+      <div class="step-indicator" data-step="3">
+        <span class="step-circle">3</span>
+        <span>Sécurité</span>
+      </div>
+      <div class="step-indicator" data-step="4">
+        <span class="step-circle">4</span>
+        <span>Validation</span>
+      </div>
+    </nav>
+
+    <!-- Corps du Formulaire -->
+    <main class="wizard-body">
+      <form id="wizard-form" novalidate>
+        
+        <!-- ÉTAPE 1 : Identité & Contact -->
+        <section class="step-content active" data-step="1">
+          <h2>Étape 1 : Informations Personnelles</h2>
+          <p class="step-desc">Veuillez renseigner votre état civil et vos coordonnées de contact.</p>
+
+          <div class="form-group">
+            <label for="fullname">Nom complet <span class="req">*</span></label>
+            <input type="text" id="fullname" name="fullname" class="form-control" placeholder="Ex: Karim ALAMI" required>
+            <span class="error-msg" id="err-fullname"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Adresse Email Universitaire <span class="req">*</span></label>
+            <input type="email" id="email" name="email" class="form-control" placeholder="Ex: k.alami@uit.ac.ma" required>
+            <span class="error-msg" id="err-email"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Numéro de Téléphone <span class="req">*</span></label>
+            <input type="tel" id="phone" name="phone" class="form-control" placeholder="Ex: 0612345678" required>
+            <span class="error-msg" id="err-phone"></span>
+          </div>
+        </section>
+
+        <!-- ÉTAPE 2 : Profil Académique -->
+        <section class="step-content" data-step="2">
+          <h2>Étape 2 : Parcours & Compétences</h2>
+          <p class="step-desc">Indiquez votre filière et vos compétences techniques préalables.</p>
+
+          <div class="form-group">
+            <label for="track">Filière souhaitée <span class="req">*</span></label>
+            <select id="track" name="track" class="form-control" required>
+              <option value="">-- Sélectionnez une filière --</option>
+              <option value="GL">Génie Logiciel & Systèmes d'Information</option>
+              <option value="WM">Développement Web & Applications Mobiles</option>
+              <option value="IA">Intelligence Artificielle & Data Science</option>
+              <option value="RSI">Réseaux & Sécurité Informatique</option>
+            </select>
+            <span class="error-msg" id="err-track"></span>
+          </div>
+
+          <div class="form-group">
+            <label>Niveau en programmation Web <span class="req">*</span></label>
+            <div class="options-grid">
+              <label class="option-card">
+                <input type="radio" name="level" value="Débutant" checked>
+                <span>Débutant</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="level" value="Intermédiaire">
+                <span>Intermédiaire</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="level" value="Avancé">
+                <span>Avancé</span>
+              </label>
+            </div>
+            <span class="error-msg" id="err-level"></span>
+          </div>
+
+          <div class="form-group">
+            <label>Technologies déjà pratiquées (au moins 1) <span class="req">*</span></label>
+            <div class="options-grid">
+              <label class="option-card">
+                <input type="checkbox" name="skills" value="HTML/CSS">
+                <span>HTML / CSS</span>
+              </label>
+              <label class="option-card">
+                <input type="checkbox" name="skills" value="JavaScript">
+                <span>JavaScript</span>
+              </label>
+              <label class="option-card">
+                <input type="checkbox" name="skills" value="Python">
+                <span>Python</span>
+              </label>
+              <label class="option-card">
+                <input type="checkbox" name="skills" value="PHP">
+                <span>PHP / MySQL</span>
+              </label>
+            </div>
+            <span class="error-msg" id="err-skills"></span>
+          </div>
+        </section>
+
+        <!-- ÉTAPE 3 : Sécurité -->
+        <section class="step-content" data-step="3">
+          <h2>Étape 3 : Sécurité du Compte</h2>
+          <p class="step-desc">Définissez vos identifiants d'accès au portail étudiant.</p>
+
+          <div class="form-group">
+            <label for="password">Mot de passe <span class="req">*</span></label>
+            <input type="password" id="password" name="password" class="form-control" placeholder="Au moins 8 caractères mixtes" required>
+            <div class="password-strength-container">
+              <div class="password-strength-bar">
+                <div class="password-strength-fill" id="pwd-strength-bar"></div>
+              </div>
+              <span class="password-feedback" id="pwd-feedback">Entrez un mot de passe</span>
+            </div>
+            <span class="error-msg" id="err-password"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="confirm-password">Confirmer le mot de passe <span class="req">*</span></label>
+            <input type="password" id="confirm-password" name="confirm-password" class="form-control" placeholder="Retapez le mot de passe" required>
+            <span class="error-msg" id="err-confirm-password"></span>
+          </div>
+        </section>
+
+        <!-- ÉTAPE 4 : Récapitulatif -->
+        <section class="step-content" data-step="4">
+          <h2>Étape 4 : Récapitulatif & Confirmation</h2>
+          <p class="step-desc">Vérifiez l'exactitude de vos données avant validation définitive.</p>
+
+          <div class="summary-card" id="summary-container">
+            <div class="summary-item">
+              <span class="summary-label">Nom complet :</span>
+              <span class="summary-val" id="sum-fullname">-</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Email :</span>
+              <span class="summary-val" id="sum-email">-</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Téléphone :</span>
+              <span class="summary-val" id="sum-phone">-</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Filière :</span>
+              <span class="summary-val" id="sum-track">-</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Niveau :</span>
+              <span class="summary-val" id="sum-level">-</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Compétences :</span>
+              <span class="summary-val" id="sum-skills">-</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ÉCRAN FINAL : Succès (Masqué au départ) -->
+        <section class="success-screen" id="success-screen" style="display: none;">
+          <div class="success-icon">✓</div>
+          <h2>Dossier Validé avec Succès !</h2>
+          <p>Votre inscription a été enregistrée dans la base de l'université.</p>
+          <div class="dossier-tag" id="dossier-number">UIT-2025-XXXX</div>
+          <p style="font-size: 0.9rem; color: #64748B;">Un courriel d'activation vous a été envoyé avec vos identifiants.</p>
+          <button type="button" class="btn btn-secondary" id="btn-restart" style="margin-top: 1.5rem;">
+            Nouvelle Inscription
+          </button>
+        </section>
+
+      </form>
+    </main>
+
+    <!-- Pied de page avec boutons de navigation -->
+    <footer class="wizard-footer" id="wizard-footer">
+      <button type="button" class="btn btn-secondary" id="btn-prev" disabled>
+        ← Précédent
+      </button>
+      <button type="button" class="btn btn-primary" id="btn-next">
+        Suivant →
+      </button>
+      <button type="button" class="btn btn-dark" id="btn-submit" style="display: none;">
+        <span>Confirmer l'inscription</span>
+      </button>
+    </footer>
+
+  </div>
+
+</body>
+</html>
